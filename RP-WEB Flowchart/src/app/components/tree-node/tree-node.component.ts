@@ -22,9 +22,10 @@ export class TreeNodeComponent {
 
     if (!this.hasChildren) return;
 
+    // Toggle expanded state
     const isNowExpanded = !this.node.expanded;
 
-    // Close all siblings when opening this one
+    // If opening, close all siblings
     if (isNowExpanded && this.siblings) {
       this.siblings.forEach(sibling => {
         if (sibling !== this.node) {
@@ -33,21 +34,19 @@ export class TreeNodeComponent {
       });
     }
 
+
     this.node.expanded = isNowExpanded;
 
-    // After Angular renders the children, scroll them into center of viewport
+
+    // Scroll to center if opening node
     if (isNowExpanded) {
+      const el = event.currentTarget as HTMLElement;
       setTimeout(() => {
-        const childrenContainer: HTMLElement | null =
-          this.elRef.nativeElement.querySelector('.children-container');
-        if (childrenContainer) {
-          childrenContainer.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center',
-            inline: 'center'
-          });
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
         }
-      }, 80); // small delay so Angular renders children first
+      }, 100);
     }
   }
 }
+
