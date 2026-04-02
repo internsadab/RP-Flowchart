@@ -1,0 +1,17 @@
+<div class="flowchart-wrapper">
+  
+  <div class="header-titles">
+    <h2>RP-WEB System Flowchart</h2>
+    <p>Click any box to continue the journey step-by-step.</p>
+  </div>
+
+  <div class="flowchart-container">
+    <app-tree-node 
+      *ngFor="let node of flowData" 
+      [node]="node" 
+      [isRoot]="true"
+      [siblings]="flowData">
+    </app-tree-node>
+  </div>
+
+</div>

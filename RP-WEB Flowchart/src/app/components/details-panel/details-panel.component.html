@@ -1,0 +1,86 @@
+<div class="panel-empty" *ngIf="!selectedNode">
+  <div class="empty-icon">🗺️</div>
+  <p class="empty-title">Select a Node</p>
+  <p class="empty-sub">Click any node in the mindmap to view its details, API endpoints, and metadata.</p>
+  <div class="empty-hint">
+    <span>💡</span>
+    <span>Tip: Use the search bar to quickly find any module</span>
+  </div>
+</div>
+
+<div class="panel-content" *ngIf="selectedNode" [@panelIn]>
+
+  <!-- Header -->
+  <div class="panel-header">
+    <div class="header-left">
+      <span class="node-icon-large">{{ selectedNode.icon }}</span>
+      <div class="header-text">
+        <h2 class="node-title" [attr.id]="'detail-' + selectedNode.id">{{ selectedNode.label }}</h2>
+        <span class="role-tag">{{ roleLabel }}</span>
+      </div>
+    </div>
+    <button class="close-btn" (click)="close()" aria-label="Close details panel" id="close-details-btn">✕</button>
+  </div>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- Meta row -->
+  <div class="meta-row">
+    <div class="meta-chip" *ngIf="selectedNode.badge">
+      <span class="meta-icon">🏷️</span>
+      <span>{{ selectedNode.badge }}</span>
+    </div>
+    <div class="meta-chip" *ngIf="childCount > 0">
+      <span class="meta-icon">📂</span>
+      <span>{{ childCount }} sub-node{{ childCount > 1 ? 's' : '' }}</span>
+    </div>
+    <div class="meta-chip" *ngIf="selectedNode.apis?.length">
+      <span class="meta-icon">🔌</span>
+      <span>{{ selectedNode.apis!.length }} endpoint{{ selectedNode.apis!.length > 1 ? 's' : '' }}</span>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="section" *ngIf="selectedNode.description">
+    <h3 class="section-title">📋 Description</h3>
+    <p class="description-text">{{ selectedNode.description }}</p>
+  </div>
+
+  <!-- Tags -->
+  <div class="section" *ngIf="selectedNode.tags?.length">
+    <h3 class="section-title">🏷️ Tags</h3>
+    <div class="tags-list">
+      <span class="tag" *ngFor="let tag of selectedNode.tags">{{ tag }}</span>
+    </div>
+  </div>
+
+  <!-- API Endpoints -->
+  <div class="section" *ngIf="selectedNode.apis?.length">
+    <h3 class="section-title">🔌 API Endpoints</h3>
+    <div class="apis-list">
+      <div
+        class="api-row"
+        *ngFor="let api of selectedNode.apis; trackBy: trackByPath"
+        [attr.title]="api.description"
+      >
+        <span class="method-badge" [ngStyle]="getMethodStyle(api.method)">{{ api.method }}</span>
+        <code class="api-path">{{ api.path }}</code>
+        <span class="api-description">{{ api.description }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Child nodes summary -->
+  <div class="section" *ngIf="selectedNode.children?.length">
+    <h3 class="section-title">📂 Sub-Modules</h3>
+    <div class="children-list">
+      <div class="child-item" *ngFor="let child of selectedNode.children">
+        <span class="child-icon">{{ child.icon }}</span>
+        <span class="child-label">{{ child.label }}</span>
+        <span class="child-badge" *ngIf="child.role">{{ child.role }}</span>
+      </div>
+    </div>
+  </div>
+
+</div>
