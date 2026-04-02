@@ -34,5 +34,15 @@ export class TreeNodeComponent {
     }
 
     this.node.expanded = isNowExpanded;
+
+    // Scroll to center if opening
+    if (isNowExpanded) {
+      const el = event.currentTarget as HTMLElement;
+      setTimeout(() => {
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+        }
+      }, 100);
+    }
   }
 }

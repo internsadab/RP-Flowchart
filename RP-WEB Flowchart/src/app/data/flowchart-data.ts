@@ -2,92 +2,133 @@ import { FlowNode } from '../models/flowchart.model';
 
 export const FLOWCHART_DATA: FlowNode[] = [
   {
-    id: 'rp-platform',
-    name: 'RP-WEB Platform',
-    icon: '🌟',
-    description: 'The complete software system connecting clinics and patients.',
-    expanded: true, // Root is expanded by default
+    id: "website",
+    name: "WEBSITE FLOW (WEB)",
+    description: "Main entry points of the website for users",
+    expanded: true,
     children: [
+      { id: "p1-home", name: "Home", description: "Landing page of the website" },
+      { id: "p1-physios", name: "For Physios", description: "Information for physiotherapists" },
+      { id: "p1-patient", name: "For Patient", description: "Information for patients" },
+      { id: "p1-assessment", name: "Assessment", description: "Initial evaluation section" },
+      { id: "p1-games", name: "Games", description: "Exercise-based games section" },
+      { id: "p1-assoc", name: "Associate Physios", description: "List or info of associated physios" },
       {
-        id: 'website',
-        name: 'Website Flow',
-        icon: '🌐',
-        description: 'The public-facing marketing pages where users first discover RP-WEB.',
+        id: "p1-signin",
+        name: "Sign-In",
+        description: "Entry point for existing/new users",
         children: [
-          { id: 'web-home', name: 'Home', icon: '🏠', description: 'The main landing page showing platform benefits.' },
-          { id: 'web-physios', name: 'For Physios', icon: '🩺', description: 'Explains why clinics should use our software.' },
-          { id: 'web-patients', name: 'For Patients', icon: '🧑‍⚕️', description: 'Explains how patients use the app to recover faster.' },
-          { id: 'web-assessment', name: 'Assessment', icon: '📋', description: 'A quick quiz to check if a patient needs physiotherapy.' },
-          { id: 'web-games', name: 'Games', icon: '🎮', description: 'A showcase of our interactive exercise games.' },
-          { id: 'web-associate', name: 'Associate Physios', icon: '🤝', description: 'A directory to find registered physiotherapists.' },
-          { id: 'web-signin', name: 'Sign-In', icon: '🔑', description: 'Entry point for returning users.' }
-        ]
-      },
-      {
-        id: 'auth',
-        name: 'Auth Flow',
-        icon: '🔐',
-        description: 'How users securely register or access their accounts.',
-        children: [
-          { id: 'auth-signup', name: 'Sign-Up', icon: '✍️', description: 'Form where new users create an account.' },
-          { 
-            id: 'auth-login', 
-            name: 'Login', 
-            icon: '🚪',
-            description: 'Where users enter credentials to access the system.',
-            children: [
-              { id: 'auth-dashboard', name: 'Leads to Client Dashboard', icon: '➡️', description: 'Once logged in, patients are redirected to their dashboard hub.' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'dashboard',
-        name: 'Client Dashboard',
-        icon: '📊',
-        description: 'The central hub for a patient to manage their recovery journey.',
-        children: [
+          { id: "p1-signup", name: "Sign-UP", description: "Create a new account" },
           {
-            id: 'dash-profile',
-            name: 'Profile',
-            icon: '👤',
-            description: 'Where patients manage their personal information.',
+            id: "p1-login",
+            name: "Login",
+            description: "Access existing account",
             children: [
-              { id: 'prof-details', name: 'Client Details', icon: '📄', description: 'View current contact and medical info.' },
-              { id: 'prof-update', name: 'Update Details', icon: '✏️', description: 'Form to change or update user information.' }
-            ]
-          },
-          {
-            id: 'dash-cases',
-            name: 'Cases',
-            icon: '📁',
-            description: 'A "Case" represents an active injury being treated by a physio.',
-            children: [
-              { id: 'case-list', name: 'Case List', icon: '📋', description: 'List of all current and previous injuries being treated.' },
               {
-                id: 'case-view',
-                name: 'Case',
-                icon: '🗂️',
-                description: 'The complete folder of one specific injury treatment.',
+                id: "p2-dashboard",
+                name: "Client Dashboard",
+                description: "Main user dashboard after login",
                 children: [
-                  { id: 'c-diag', name: 'Diagnosis', icon: '🔬', description: 'The official medical problem identified by the physio.' },
-                  { id: 'c-goals', name: 'Goals', icon: '🎯', description: 'The recovery targets set by the physio (e.g., "Walk without pain").' },
-                  { id: 'c-exprog', name: 'Exercise Program', icon: '💪', description: 'The daily physical exercises assigned to the patient.' },
-                  { id: 'c-exgame', name: 'Exercise Games', icon: '🕹️', description: 'Interactive games that make exercises fun.' },
-                  { id: 'c-elec', name: 'Electrotherapy', icon: '⚡', description: 'Machines prescribed to help with pain or healing.' },
-                  { id: 'c-notes', name: 'Notes', icon: '🗒️', description: 'The daily session notes written by the physio.' },
-                  { id: 'c-meddocs', name: 'Medical Documents', icon: '📄', description: 'Uploaded X-rays, MRI scans, or clearance letters.' },
-                  { id: 'c-prog', name: 'Progress Tracker', icon: '📈', description: 'Charts tracking how much better the patient is getting.' },
-                  { id: 'c-pay', name: 'Payments', icon: '💳', description: 'Bills and receipts for the treatment sessions.' }
+                  {
+                    id: "p2-profile",
+                    name: "Profile",
+                    description: "User personal information section",
+                    children: [
+                      { id: "p2-prof-details", name: "Client Details / Update Details", description: "View or edit profile info" }
+                    ]
+                  },
+                  {
+                    id: "p2-cases",
+                    name: "Cases",
+                    description: "All medical cases of the user",
+                    children: [
+                      {
+                        id: "p2-cases-list",
+                        name: "Case List",
+                        description: "List of all cases",
+                        children: [
+                          {
+                            id: "p2-cases-case",
+                            name: "Case",
+                            description: "Detailed view of a selected case",
+                            children: [
+                              {
+                                id: "p3-diag",
+                                name: "Diagnosis",
+                                description: "Medical condition details",
+                                children: [
+                                  { id: "p3-diag-notes", name: "Clinical Notes", description: "Doctor’s observations and notes" }
+                                ]
+                              },
+                              {
+                                id: "p3-goals",
+                                name: "Goals",
+                                description: "Treatment goals for recovery",
+                                children: [
+                                  { id: "p3-goals-long", name: "Long Term", description: "Long-term recovery goals" },
+                                  { id: "p3-goals-short", name: "Short Term", description: "Short-term targets" }
+                                ]
+                              },
+                              {
+                                id: "p3-exprog",
+                                name: "Exercise Programs",
+                                description: "Assigned exercise routines",
+                                children: [
+                                  { id: "p3-exprog-assign", name: "Assign Games", description: "Assign games to user" },
+                                  { id: "p3-exprog-list", name: "Assigned Exercises", description: "List of assigned exercises" }
+                                ]
+                              },
+                              {
+                                id: "p3-exgames",
+                                name: "Exercise Games",
+                                description: "Interactive exercise activities"
+                              },
+                              {
+                                id: "p3-elec",
+                                name: "Electro Therapy",
+                                description: "Therapy using equipment",
+                                children: [
+                                  { id: "p3-elec-presc", name: "Prescribed Electro", description: "Recommended electro therapy" }
+                                ]
+                              },
+                              {
+                                id: "p3-notes",
+                                name: "Case Notes",
+                                description: "Notes related to the case",
+                                children: [
+                                  { id: "p3-notes-quick", name: "Quick Note for Case", description: "Short notes or updates" }
+                                ]
+                              },
+                              {
+                                id: "p3-prog",
+                                name: "Progress Tracker",
+                                description: "Track recovery progress",
+                                children: [
+                                  { id: "p3-prog-client", name: "Client's Progress", description: "User improvement over time" }
+                                ]
+                              },
+                              {
+                                id: "p3-payments",
+                                name: "Payments",
+                                description: "Payment details for treatment",
+                                children: [
+                                  { id: "p3-pay-case", name: "Client's Payment for Each Case", description: "Payment history per case" }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    id: "p2-prof-physios",
+                    name: "Assigned physios",
+                    description: "List of physiotherapists assigned to the user"
+                  }
                 ]
               }
             ]
-          },
-          {
-            id: 'dash-physios',
-            name: 'Assigned Physios',
-            icon: '👨‍⚕️',
-            description: 'A list of all doctors currently treating the patient.'
           }
         ]
       }
