@@ -1,0 +1,18 @@
+<div class="cms-wrapper">
+
+  <div class="cms-header-titles">
+    <div class="cms-badge">⚡ CMS PORTAL</div>
+    <h2>CMS Portal Architecture</h2>
+    <p>Click any node to explore the portal flow step-by-step.</p>
+  </div>
+
+  <div class="flowchart-container">
+    <app-tree-node
+      *ngFor="let node of flowData"
+      [node]="node"
+      [isRoot]="true"
+      [siblings]="flowData">
+    </app-tree-node>
+  </div>
+
+</div>
