@@ -18,12 +18,12 @@ export class TreeNodeComponent {
 
   toggleNode(event: Event) {
     event.stopPropagation();
-    
+
     if (!this.hasChildren) return;
-    
+
     // Toggle expanded state
     const isNowExpanded = !this.node.expanded;
-    
+
     // If opening, close all siblings
     if (isNowExpanded && this.siblings) {
       this.siblings.forEach(sibling => {
@@ -33,9 +33,10 @@ export class TreeNodeComponent {
       });
     }
 
+
     this.node.expanded = isNowExpanded;
 
-    // Scroll to center if opening
+    // Scroll to center if opening node
     if (isNowExpanded) {
       const el = event.currentTarget as HTMLElement;
       setTimeout(() => {
@@ -46,3 +47,4 @@ export class TreeNodeComponent {
     }
   }
 }
+
