@@ -88,7 +88,7 @@ export const FLOWCHART_DATA: FlowNode[] = [
                                 name: "Electro Therapy",
                                 description: "Therapy using equipment",
                                 children: [
-                                  { id: "p3-elec-presc", name: "Prescribed Electro", description: "Recommended electro therapy" }
+                                  { id: "p3-elec-presc", name: "Prescribed Electrotherapy", description: "Recommended electro therapy" }
                                 ]
                               },
                               {
