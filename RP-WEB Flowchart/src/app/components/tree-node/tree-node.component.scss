@@ -12,30 +12,48 @@
 
 /* ── Node Box styling ── */
 .node-box {
-  background: var(--bg-surface, #1e293b);
-  border: 1px solid rgba(59, 130, 246, 0.4);
-  color: #e2e8f0;
-  padding: 12px 20px;
+  background: rgba(15, 31, 61, 0.9);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  color: #f0f6ff;
+  padding: 8px 16px;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   display: flex;
   flex-direction: column;
   align-items: center;
   cursor: default;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  min-width: 140px;
-  max-width: 220px;
+  min-width: 120px;
+  max-width: 180px;
+  min-height: 40px;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.15), 0 4px 12px rgba(0, 0, 0, 0.4);
   position: relative;
   z-index: 2;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .node-box.has-children {
   cursor: pointer;
+
+  &.link-node {
+    border-style: dashed !important;
+    border-color: #3b82f6 !important;
+
+    &::after {
+      content: '🔗';
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 14px;
+      background: #1e293b;
+      border-radius: 50%;
+      padding: 4px;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    }
+  }
 }
 
 /* Card transform on hover */
@@ -49,8 +67,8 @@
 }
 
 .node-box.is-expanded {
-  border-color: var(--accent-primary, #3b82f6);
-  box-shadow: 0 0 16px rgba(59, 130, 246, 0.3);
+  border-color: #60a5fa;
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.5), 0 0 10px rgba(59, 130, 246, 0.2);
 }
 
 .node-header {
@@ -77,7 +95,7 @@
   overflow: hidden;
   font-size: 12px;
   line-height: 1.4;
-  color: rgba(255,255,255,0.85);
+  color: rgba(255, 255, 255, 0.85);
   font-weight: 400;
   opacity: 0;
   transition: opacity 0.2s ease;
@@ -93,8 +111,9 @@
   opacity: 1;
   padding-top: 10px;
   margin-top: 6px;
-  border-top: 1px solid rgba(255,255,255,0.2);
-  transition-delay: 0.1s; /* smooth fade in after pop */
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  transition-delay: 0.1s;
+  /* smooth fade in after pop */
 }
 
 /* ── Indicator ── */
@@ -104,21 +123,45 @@
   justify-content: center;
   width: 18px;
   height: 18px;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 50%;
   font-size: 14px;
   font-weight: bold;
   line-height: 1;
   color: #94a3b8;
   position: absolute;
-  bottom: -9px; /* Sit right at the bottom border */
+  bottom: -9px;
+  /* Sit right at the bottom border */
   z-index: 3;
 }
 
 .node-box:hover .expand-indicator {
-  color: #3b82f6; /* Accent blue inside white */
+  color: #3b82f6;
+  /* Accent blue inside white */
   background: #ffffff;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ── Connector Dots ── */
+.connector-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #60a5fa;
+  border-radius: 50%;
+  z-index: 10;
+  box-shadow: 0 0 10px #60a5fa, 0 0 4px #ffffff;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.connector-dot.top {
+  top: -4px;
+}
+
+.connector-dot.bottom {
+  bottom: -4px;
 }
 
 
@@ -126,9 +169,9 @@
 .children-container {
   display: flex;
   justify-content: center;
-  gap: 24px;
+  gap: 16px;
   position: relative;
-  padding-top: 24px;
+  padding-top: 20px;
 }
 
 /* Vertical line coming down from parent */
@@ -138,20 +181,20 @@
   top: 0;
   left: 50%;
   width: 2px;
-  height: 24px;
+  height: 20px;
   background: rgba(59, 130, 246, 0.5);
   transform: translateX(-50%);
 }
 
 /* Connectors for children */
 /* .flow-tree-node defines each child wrapper */
-::ng-deep .children-container > app-tree-node {
+::ng-deep .children-container>app-tree-node {
   position: relative;
-  padding-top: 24px;
+  padding-top: 20px;
 }
 
 /* Horizontal connector line linking children */
-::ng-deep .children-container > app-tree-node::before {
+::ng-deep .children-container>app-tree-node::before {
   content: '';
   position: absolute;
   top: 0;
@@ -162,27 +205,58 @@
 }
 
 /* Dropdown vertical line from horizontal connector to child */
-::ng-deep .children-container > app-tree-node::after {
+::ng-deep .children-container>app-tree-node::after {
   content: '';
   position: absolute;
   top: 0;
   left: 50%;
   width: 2px;
-  height: 24px;
+  height: 20px;
   background: rgba(59, 130, 246, 0.5);
   transform: translateX(-50%);
 }
 
 /* Handle first and last child to avoid drawing line past them */
 /* First child: horizontal line starts from 50% width inwards */
-::ng-deep .children-container > app-tree-node:first-child::before {
+::ng-deep .children-container>app-tree-node:first-child::before {
   left: 50%;
 }
+
 /* Last child: horizontal line stops at 50% width */
-::ng-deep .children-container > app-tree-node:last-child::before {
+::ng-deep .children-container>app-tree-node:last-child::before {
   right: 50%;
 }
+
 /* If there's only one child, no horizontal line needed */
-::ng-deep .children-container > app-tree-node:first-child:last-child::before {
+::ng-deep .children-container>app-tree-node:first-child:last-child::before {
   display: none;
+}
+
+.highlight-link-target {
+  animation: link-flash 2s ease-in-out;
+  z-index: 100;
+}
+
+@keyframes link-flash {
+  0% {
+    transform: scale(1);
+    box-shadow: none;
+  }
+
+  25% {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #3b82f6;
+    border: 2px solid #3b82f6;
+  }
+
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #3b82f6;
+    border: 2px solid #3b82f6;
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: none;
+  }
 }
