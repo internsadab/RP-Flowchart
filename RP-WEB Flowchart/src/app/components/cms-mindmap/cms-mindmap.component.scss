@@ -2,16 +2,24 @@
   height: 100%;
   width: 100%;
   min-width: max-content;
-  overflow: visible;
+  overflow: hidden;
+  /* Changed from visible to contain panned content */
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 40px;
+  cursor: grab;
+  user-select: none;
+
+  &.grabbing {
+    cursor: grabbing;
+  }
 }
 
 .cms-header-titles {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 40px;
+  /* Reduced from 60px */
 
   .cms-badge {
     display: inline-flex;
@@ -47,9 +55,103 @@
   }
 }
 
-.flowchart-container {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+.canvas-layer {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease-out;
+  will-change: transform;
+
+  &.no-transition {
+    transition: none;
+  }
+
+  .connections-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5000px;
+    /* Large enough area */
+    height: 5000px;
+    pointer-events: none;
+    overflow: visible;
+    z-index: -1;
+    /* Behind nodes */
+
+    .connection-path {
+      fill: none;
+      stroke: #3b82f6;
+      stroke-width: 3;
+      stroke-dasharray: 8, 8;
+      stroke-linecap: round;
+      opacity: 0.8;
+      animation: dash-flow 30s linear infinite;
+      transition: d 0.3s ease; // Smoothly move lines when nodes move
+    }
+  }
+}
+
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 200;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.zoom-controls {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(15, 31, 61, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  padding: 4px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+  button {
+    background: transparent;
+    border: none;
+    color: #f0f6ff;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    min-width: 40px;
+
+    &:hover:not(:disabled) {
+      background: rgba(59, 130, 246, 0.2);
+      color: #3b82f6;
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    &:nth-child(2) {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      min-width: 60px;
+      border-left: 1px solid rgba(59, 130, 246, 0.2);
+      border-right: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 0;
+    }
+  }
 }

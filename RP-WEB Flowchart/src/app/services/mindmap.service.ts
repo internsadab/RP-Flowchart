@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { MindmapNode } from '../models/node.model';
 import { PROJECT_STRUCTURE } from '../data/project-structure';
 
@@ -7,12 +7,20 @@ import { PROJECT_STRUCTURE } from '../data/project-structure';
 export class MindmapService {
 
   private _selectedNode$ = new BehaviorSubject<MindmapNode | null>(null);
-  private _searchQuery$  = new BehaviorSubject<string>('');
-  private _roleFilter$   = new BehaviorSubject<string>('all');
+  private _searchQuery$ = new BehaviorSubject<string>('');
+  private _roleFilter$ = new BehaviorSubject<string>('all');
+
+  // Node focus notification for cross-linking
+  private nodeFocusSource = new Subject<string>();
+  nodeFocus$ = this.nodeFocusSource.asObservable();
 
   selectedNode$ = this._selectedNode$.asObservable();
-  searchQuery$  = this._searchQuery$.asObservable();
-  roleFilter$   = this._roleFilter$.asObservable();
+  searchQuery$ = this._searchQuery$.asObservable();
+  roleFilter$ = this._roleFilter$.asObservable();
+
+  notifyNodeFocus(nodeId: string) {
+    this.nodeFocusSource.next(nodeId);
+  }
 
   /** Deep-clone and annotate tree with depth + default states */
   private buildTree(nodes: MindmapNode[], depth = 0): MindmapNode[] {
