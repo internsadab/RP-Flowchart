@@ -13,14 +13,14 @@ export class DetailsPanelComponent implements OnInit, OnDestroy {
   private sub!: Subscription;
 
   readonly methodColors: Record<string, string> = {
-    GET:    '#10b981',
-    POST:   '#3b82f6',
-    PUT:    '#f59e0b',
-    PATCH:  '#8b5cf6',
+    GET: '#10b981',
+    POST: '#3b82f6',
+    PUT: '#f59e0b',
+    PATCH: '#8b5cf6',
     DELETE: '#ef4444'
   };
 
-  constructor(private mindmapService: MindmapService) {}
+  constructor(private mindmapService: MindmapService) { }
 
   ngOnInit(): void {
     this.sub = this.mindmapService.selectedNode$.subscribe(node => {
@@ -34,12 +34,12 @@ export class DetailsPanelComponent implements OnInit, OnDestroy {
 
   get roleLabel(): string {
     const map: Record<string, string> = {
-      website:   '🌐 Website',
-      auth:      '🔐 Auth',
+      website: '🌐 Website',
+      auth: '🔐 Auth',
       dashboard: '📊 Dashboard',
-      case:      '📁 Case',
-      feature:   '⚙️ Feature',
-      leaf:      '🍃 Detail'
+      case: '📁 Case',
+      feature: '⚙️ Feature',
+      leaf: '🍃 Detail'
     };
     return map[this.selectedNode?.role || ''] || this.selectedNode?.role || '';
   }

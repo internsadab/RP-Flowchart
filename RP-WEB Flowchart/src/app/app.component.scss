@@ -24,25 +24,26 @@
 .header-logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
 
-  .logo-icon {
-    font-size: 22px;
-    filter: drop-shadow(0 0 8px var(--accent-glow));
+  .main-logo {
+    height: 90px;
+    width: auto;
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.2));
   }
 
-  h1 {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--text-primary);
-    letter-spacing: 0.05em;
-    margin: 0;
-
-    span {
-      font-weight: 400;
-      color: var(--text-muted);
-      margin-left: 6px;
-    }
+  .logo-subtitle {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    height: 18px;
+    display: flex;
+    align-items: center;
   }
 }
 

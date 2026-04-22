@@ -63,8 +63,7 @@ export class CmsMindmapComponent implements OnInit, OnDestroy {
 
   resetZoom() {
     this.zoomLevel = 1.0;
-    this.translateX = 0;
-    this.translateY = 0;
+    setTimeout(() => this.centerView(), 50);
   }
 
   get zoomPercentage(): string {
@@ -182,6 +181,60 @@ export class CmsMindmapComponent implements OnInit, OnDestroy {
         this.connections.push({ path });
       }
     });
+  }
+
+  toggleAll(expand: boolean) {
+    this.recursiveToggle(this.flowData, expand);
+
+    // Give DOM time to update before recalculating connections and centering
+    setTimeout(() => {
+      if (expand) {
+        this.zoomLevel = 0.5; // Overview zoom
+      } else {
+        this.zoomLevel = 1.0; // Detail zoom
+      }
+      this.centerView();
+      this.updateConnections();
+    }, 300);
+  }
+
+  centerView() {
+    const wrapper = document.querySelector('.cms-wrapper');
+    const canvas = document.querySelector('.canvas-layer');
+    if (!wrapper || !canvas) return;
+
+    const nodes = document.querySelectorAll('.node-box');
+    if (nodes.length === 0) return;
+
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+
+    nodes.forEach(node => {
+      const rect = node.getBoundingClientRect();
+      minX = Math.min(minX, rect.left);
+      minY = Math.min(minY, rect.top);
+      maxX = Math.max(maxX, rect.right);
+      maxY = Math.max(maxY, rect.bottom);
+    });
+
+    const wrapperRect = wrapper.getBoundingClientRect();
+    const centerX = (minX + maxX) / 2;
+    const centerY = (minY + maxY) / 2;
+
+    const viewportCenterX = wrapperRect.left + wrapperRect.width / 2;
+    const viewportCenterY = wrapperRect.top + wrapperRect.height / 2;
+
+    // Adjust existing translations by the delta to reach the center
+    this.translateX += (viewportCenterX - centerX);
+    this.translateY += (viewportCenterY - centerY);
+  }
+
+  private recursiveToggle(nodes: FlowNode[], expand: boolean) {
+    for (const node of nodes) {
+      if (node.children && node.children.length > 0) {
+        node.expanded = expand;
+        this.recursiveToggle(node.children, expand);
+      }
+    }
   }
 
   private expandNodeAndParents(nodes: FlowNode[], targetId: string): boolean {

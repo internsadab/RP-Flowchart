@@ -6,21 +6,21 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
     name: 'CMS Portal',
     icon: '⚡',
     description: 'The central Content Management System for RP-WEB staff, physios, and care partners.',
-    expanded: true,
+    expanded: false,
     children: [
       {
         id: 'cms-signin',
         name: 'Sign In',
         icon: '🔐',
         description: 'Secure authentication gateway for all CMS users.',
-        expanded: true,
+        expanded: false,
         children: [
           {
             id: 'cms-select-role',
             name: 'Select Role',
             icon: '👥',
             description: 'Choose your role to access the appropriate CMS dashboard and tools.',
-            expanded: true,
+            expanded: false,
             children: [
               {
                 id: 'cms-role-physio',
@@ -38,19 +38,19 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
                         id: 'physio-settings-account',
                         name: 'Account',
                         icon: '👤',
-                        description: 'View and update your personal account details and profile information.'
+                        description: 'Access and manage your personal account information, including profile details, account verification status, contact information, and other basic account preferences required for maintaining your CMS profile.'
                       },
                       {
                         id: 'physio-settings-password',
                         name: 'Update Password',
                         icon: '🔑',
-                        description: 'Change your login password securely.'
+                        description: 'Securely update your account password whenever needed to ensure account protection and maintain login security across the CMS portal.'
                       },
                       {
                         id: 'physio-settings-pdf',
                         name: 'Clinic PDF Branding',
                         icon: '🖨️',
-                        description: 'Customize clinic logo, colors, and details shown on exported PDF reports.'
+                        description: 'Configure clinic branding settings such as clinic logo, clinic name, colors, and other details that will appear automatically in exported PDF reports and patient documents.'
                       }
                     ]
                   },
@@ -64,44 +64,44 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
                         id: 'physio-cc-select-patient',
                         name: 'Select patient or Enter new details',
                         icon: '👤',
-                        description: 'Identify an existing patient or register a new one for this case.',
+                        description: 'Start a new case by either selecting an existing patient from the available records or entering complete details for a new patient registration.',
                         children: [
                           {
                             id: 'physio-cc-clinical-notes',
                             name: 'Clinical Notes',
                             icon: '📝',
-                            description: 'Record initial clinical observations and assessment notes.',
+                            description: 'Record important clinical observations, patient condition details, assessment findings, and therapist notes during the initial case creation process.',
                             children: [
                               {
                                 id: 'physio-cc-ex-prog-assign',
                                 name: 'Exercise Program Assignment',
                                 icon: '🏋️',
-                                description: 'Define and assign the therapeutic exercise regime.',
+                                description: 'Create and organize a treatment-based exercise program according to the patient’s diagnosis, recovery goals, and therapy requirements.',
                                 children: [
                                   {
                                     id: 'physio-cc-assign-ex',
-                                    name: 'Assign Exercise program',
+                                    name: 'Assign Exercise Program',
                                     icon: '✅',
-                                    description: 'Finalize the exercise selection and frequency.'
+                                    description: 'Finalize and assign selected exercises with repetitions, duration, instructions, and frequency for patient treatment.'
                                   },
                                   {
                                     id: 'physio-cc-manage-case',
                                     name: 'Manage Case details',
                                     icon: '🛠️',
-                                    description: 'Edit case parameters, diagnosis, and goals.',
+                                    description: 'Edit and manage case-related information such as diagnosis, treatment goals, exercise assignments, and other therapy-related configurations.',
                                     linkTo: 'physio-cases-detail'
                                   },
                                   {
                                     id: 'physio-cc-create-another',
                                     name: 'Create Another Case',
                                     icon: '➕',
-                                    description: 'Start the flow again for a different treatment episode.'
+                                    description: 'Begin a new treatment case for another patient condition, follow-up treatment cycle, or separate therapy requirement.'
                                   },
                                   {
                                     id: 'physio-cc-view-details',
                                     name: 'View Case details',
                                     icon: '📄',
-                                    description: 'Go to the comprehensive case overview page.',
+                                    description: 'Open and review the complete case overview including diagnosis, exercises, notes, progress, and payment details.',
                                     linkTo: 'physio-cases-detail'
                                   }
                                 ]
@@ -122,40 +122,41 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
                         id: 'physio-patient-list',
                         name: 'Patient List',
                         icon: '📋',
-                        description: 'The search and list view for all clinic patients.',
+                        description: 'View, search, and manage all patients registered under your clinic or linked to your professional account.',
                         children: [
                           {
                             id: 'physio-select-patient',
                             name: 'Select Patient',
                             icon: '🔍',
-                            description: 'Identify and open a specific patient record for detailed management.',
+                            description: 'Open a specific patient profile to access all related treatment records, cases, and session history.',
                             children: [
                               {
                                 id: 'physio-patient-cases',
                                 name: 'Cases',
                                 icon: '📁',
-                                description: 'All treatment cases for this patient.',
+                                description: 'View all treatment cases created for the selected patient under different therapy sessions or treatment periods.',
                                 children: [
                                   {
                                     id: 'physio-cases-list',
                                     name: 'Case List',
                                     icon: '🗂️',
-                                    description: 'Chronological list of all treatment episodes for this patient.',
+                                    description: 'Display all available treatment cases associated with the selected patient in an organized list for easy access.',
                                     children: [
                                       {
                                         id: 'physio-cases-detail',
                                         name: 'Case Details',
                                         icon: '📄',
-                                        description: 'Comprehensive overview of a specific case.',
+                                        linkTo: 'cp-select-case',
+                                        description: 'Access the complete treatment case information including diagnosis, goals, exercises, progress, notes, and billing details.',
                                         children: [
-                                          { id: 'physio-case-diagnosis', name: 'Diagnosis', icon: '🩺', description: 'Medical diagnosis and assessment.' },
-                                          { id: 'physio-case-goals', name: 'Goals', icon: '🎯', description: 'Defined short and long-term treatment objectives.' },
-                                          { id: 'physio-case-exprog', name: 'Exercise Programs', icon: '🏋️', description: 'Assigned exercise routines and frequency.' },
-                                          { id: 'physio-case-exgames', name: 'Exercise Games', icon: '🎮', description: 'Interactive training games assigned for this case.' },
-                                          { id: 'physio-case-electro', name: 'Electro Therapy', icon: '⚡', description: 'Electronic stimulation therapy prescriptions.' },
-                                          { id: 'physio-case-notes', name: 'Case Notes', icon: '📝', description: 'Session notes and clinical observations.' },
-                                          { id: 'physio-case-progress', name: 'Progress Tracker', icon: '📈', description: 'Analytical view of recovery milestones over time.' },
-                                          { id: 'physio-case-payments', name: 'Payments', icon: '💳', description: 'Case-specific billing and transaction history.' }
+                                          { id: 'physio-case-diagnosis', name: 'Diagnosis', icon: '🩺', description: 'Review or update the medical diagnosis and clinical condition associated with the selected treatment case.' },
+                                          { id: 'physio-case-goals', name: 'Goals', icon: '🎯', description: 'Define and monitor treatment objectives, recovery milestones, and expected outcomes for the patient.' },
+                                          { id: 'physio-case-exprog', name: 'Exercise Programs', icon: '🏋️', description: 'View all assigned rehabilitation exercises, therapy schedules, and structured treatment activities.' },
+                                          { id: 'physio-case-exgames', name: 'Exercise Games', icon: '🎮', description: 'Assign or review interactive therapeutic games designed to improve patient engagement and support rehabilitation progress.' },
+                                          { id: 'physio-case-electro', name: 'Electro Therapy', icon: '⚡', description: 'Manage electrotherapy-related treatment details, prescribed sessions, and device-based therapy assignments.' },
+                                          { id: 'physio-case-notes', name: 'Case Notes', icon: '📝', description: 'Maintain session-wise therapist notes, treatment observations, and clinical updates throughout the treatment cycle.' },
+                                          { id: 'physio-case-progress', name: 'Progress Tracker', icon: '📈', description: 'Monitor patient recovery progress through measurable milestones, activity completion, and treatment improvements over time.' },
+                                          { id: 'physio-case-payments', name: 'Payments', icon: '💳', description: 'Access payment records, billing history, and financial details associated with the patient’s treatment case.' }
                                         ]
                                       }
                                     ]
@@ -181,13 +182,13 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
                         id: 'physio-clinics-list',
                         name: 'Clinics List',
                         icon: '📋',
-                        description: 'View and manage all registered clinic locations.',
+                        description: 'View all registered clinic branches and manage clinic-specific information such as location and available services.',
                         children: [
                           {
                             id: 'physio-add-clinic',
                             name: 'Add Clinic',
                             icon: '➕',
-                            description: 'Register a new clinic branch to your profile.'
+                            description: 'Register a new clinic branch by entering clinic details, address, and operational information.'
                           }
                         ]
                       },
@@ -195,13 +196,13 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
                         id: 'physio-services-list',
                         name: 'Services List',
                         icon: '🛠️',
-                        description: 'View and manage the services provided by your clinics.',
+                        description: 'View and manage all therapeutic services currently offered by the clinic.',
                         children: [
                           {
                             id: 'physio-add-service',
                             name: 'Add Service',
                             icon: '➕',
-                            description: 'Define a new therapeutic service or treatment type.'
+                            description: 'Add a new treatment service, therapy type, or specialized clinical offering for patients.'
                           }
                         ]
                       }
@@ -211,7 +212,7 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
                     id: 'physio-leads',
                     name: 'Leads',
                     icon: '📊',
-                    description: 'Track prospective patients who have shown interest but not yet started treatment.'
+                    description: 'Track and manage potential patients, inquiries, and interested users who have not yet started treatment.'
                   },
                   {
                     id: 'physio-subscription',
@@ -223,19 +224,19 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
                         id: 'physio-sub-current',
                         name: 'Current Plan',
                         icon: '📄',
-                        description: 'View details of your currently active subscription.',
+                        description: 'View details of the active subscription plan, including available features and current access limits.',
                         children: [
                           {
                             id: 'physio-sub-upgrade',
                             name: 'Upgrade',
                             icon: '🚀',
-                            description: 'Upgrade your existing plan to unlock more features.',
+                            description: 'Upgrade the subscription plan to access additional features, higher limits, and advanced CMS capabilities.',
                             children: [
                               {
                                 id: 'physio-sub-choose',
                                 name: 'Choose Plan',
                                 icon: '🎯',
-                                description: 'Select the perfect tier for your professional needs.',
+                                description: 'Compare available subscription options and select the plan best suited for clinic requirements.',
                                 children: [
                                   {
                                     id: 'physio-sub-branding',
@@ -265,13 +266,13 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
                         id: 'physio-sub-usage',
                         name: 'Usage',
                         icon: '📈',
-                        description: 'Monitor your platform usage against plan limits.'
+                        description: 'Monitor current platform usage against subscription limits and feature availability.'
                       },
                       {
                         id: 'physio-sub-history',
                         name: 'History',
                         icon: '🕒',
-                        description: 'Access your past invoices and billing records.'
+                        description: 'Review previous invoices, billing transactions, and subscription payment records.'
                       }
                     ]
                   },
@@ -279,13 +280,13 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
                     id: 'physio-public-profile',
                     name: 'My Public Profile',
                     icon: '🌐',
-                    description: 'Edit your publicly visible profile shown to patients searching for physios on the platform.'
+                    description: 'Manage the information displayed publicly to patients, including professional details, profile image, and clinic visibility.'
                   },
                   {
                     id: 'physio-support',
                     name: 'Support',
                     icon: '🛟',
-                    description: 'Raise tickets, access FAQs, and contact the RP-WEB support team.'
+                    description: 'Access support resources, submit issues, request assistance, and contact the platform support team when needed.'
                   }
                 ]
               },
@@ -293,13 +294,163 @@ export const CMS_FLOWCHART_DATA: FlowNode[] = [
                 id: 'cms-role-carepartner',
                 name: 'CarePartner',
                 icon: '🤝',
-                description: 'CarePartner portal — view assigned patients, coordinate care, and track recovery progress.',
+                description: 'CarePartner portal — provide coordinated support for assigned patients with read-only access to recovery metrics.',
+                expanded: false,
+                children: [
+                  {
+                    id: 'cp-patient-list',
+                    name: 'Patient List',
+                    icon: '📋',
+                    description: 'View the list of patients where you are assigned as a CarePartner.',
+                    children: [
+                      {
+                        id: 'cp-select-patient',
+                        name: 'Select Patient',
+                        icon: '🔍',
+                        description: 'Identify and open a specific patient record to access their treatment documentation.',
+                        children: [
+                          {
+                            id: 'cp-patient-cases',
+                            name: 'Cases',
+                            icon: '📁',
+                            description: 'View all treatment cases and episodes associated with this patient.',
+                            children: [
+                              {
+                                id: 'cp-cases-list',
+                                name: 'Case List',
+                                icon: '🗂️',
+                                description: 'List of all treatment cases for this patient.',
+                                children: [
+                                  {
+                                    id: 'cp-select-case',
+                                    name: 'Select Case',
+                                    icon: '📄',
+                                    description: 'Open a specific case to view detailed treatment information.',
+                                    children: [
+                                      {
+                                        id: 'cp-view-diagnosis',
+                                        name: 'Diagnosis',
+                                        icon: '🩺',
+                                        description: 'View the medical diagnosis and clinical condition associated with the treatment case.'
+                                      },
+                                      {
+                                        id: 'cp-view-goals',
+                                        name: 'Goals',
+                                        icon: '🎯',
+                                        description: 'Monitor treatment objectives, recovery milestones, and expected outcomes for the patient.'
+                                      },
+                                      {
+                                        id: 'cp-view-exprog',
+                                        name: 'Exercise Programs',
+                                        icon: '🏋️',
+                                        description: 'View assigned rehabilitation exercises, therapy schedules, and clinical treatment activities.'
+                                      },
+                                      {
+                                        id: 'cp-view-exgames',
+                                        name: 'Exercise Games',
+                                        icon: '🎮',
+                                        description: 'Review interactive therapeutic games designed to support patient rehabilitation progress.'
+                                      },
+                                      {
+                                        id: 'cp-view-electro',
+                                        name: 'Electro Therapy',
+                                        icon: '⚡',
+                                        description: 'View electrotherapy sessions and prescribed device-based therapy assignments.'
+                                      },
+                                      {
+                                        id: 'cp-view-notes',
+                                        name: 'Case Notes',
+                                        icon: '📝',
+                                        description: 'Access session-wise therapist notes and clinical updates throughout the treatment cycle.'
+                                      },
+                                      {
+                                        id: 'cp-view-progress',
+                                        name: 'Progress Tracker',
+                                        icon: '📈',
+                                        description: 'Track recovery progress through measurable milestones and treatment improvements over time.'
+                                      },
+                                      {
+                                        id: 'cp-view-payments',
+                                        name: 'Payments',
+                                        icon: '💳',
+                                        description: 'View billing history and financial details associated with the patient treatment case.'
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            id: 'cp-game-sessions',
+                            name: 'Game Sessions',
+                            icon: '🕹️',
+                            description: 'Monitor patient performance and results across all interactive rehabilitation games.'
+                          },
+                          {
+                            id: 'cp-carepartner-notes',
+                            name: 'CarePartner Notes',
+                            icon: '🗒️',
+                            description: 'Review communications and notes shared specifically with the care partner team.'
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               },
               {
                 id: 'cms-role-staff',
-                name: 'Staff',
-                icon: '🏢',
-                description: 'Admin staff portal — manage clinic operations, billing, appointments, and user accounts.',
+                name: 'Staff Administrator',
+                icon: '👨‍💼',
+                description: 'Full administrative access for RP-WEB operations staff.',
+                expanded: false,
+                children: [
+                  {
+                    id: 'staff-user-admin',
+                    name: 'User Admin',
+                    icon: '👥',
+                    description: 'Manage providers, patients, and system access levels.',
+                    children: [
+                      {
+                        id: 'staff-providers',
+                        name: 'Providers',
+                        icon: '🩺',
+                        description: 'Manage healthcare providers on the platform.',
+                        children: [
+                          { id: 'staff-providers-list', name: 'Providers List', icon: '📋', description: 'List of providers added by staff.' },
+                          { id: 'staff-add-provider', name: 'Add Provider', icon: '➕', description: 'Onboard a new healthcare provider.' }
+                        ]
+                      },
+                      {
+                        id: 'staff-patients',
+                        name: 'Patient List',
+                        icon: '🧑‍🤝‍🧑',
+                        description: 'Comprehensive list of patients added by providers.'
+                      }
+                    ]
+                  },
+                  {
+                    id: 'staff-content-admin',
+                    name: 'Content Admin',
+                    icon: '📝',
+                    description: 'Manage platform articles, highlights, and educational materials.',
+                    children: [
+                      { id: 'staff-content-articles', name: 'Articles', icon: '📄', description: 'Editorial content and blog posts.' },
+                      { id: 'staff-content-highlights', name: 'Highlights', icon: '✨', description: 'Featured content and platform announcements.' }
+                    ]
+                  },
+                  {
+                    id: 'staff-sales-admin',
+                    name: 'Sales Admin',
+                    icon: '📈',
+                    description: 'Handle inquiries, contact requests, and user feedback.',
+                    children: [
+                      { id: 'staff-sales-inquiries', name: 'Inquiries', icon: '📧', description: 'Manage sales and partnership leads.' },
+                      { id: 'staff-sales-contact-feedback', name: 'Contact & Feedback', icon: '💬', description: 'Process general support and feedback submissions.' }
+                    ]
+                  }
+                ]
               }
             ]
           }

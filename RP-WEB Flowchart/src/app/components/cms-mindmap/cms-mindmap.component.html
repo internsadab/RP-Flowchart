@@ -37,11 +37,27 @@
     </div>
   </div>
 
-  <!-- Floating Zoom Controls -->
-  <div class="zoom-controls">
-    <button (click)="zoomOut()" [disabled]="zoomLevel <= 0.5" title="Zoom Out">−</button>
-    <button (click)="resetZoom()" title="Reset Zoom">{{ zoomPercentage }}</button>
-    <button (click)="zoomIn()" [disabled]="zoomLevel >= 2" title="Zoom In">+</button>
+  <!-- Global Toggle Controls (Left) -->
+  <div class="mindmap-controls expansion-controls">
+    <div class="control-group">
+      <button (click)="toggleAll(true)" title="Expand All (Overview)">
+        <span class="ctrl-icon">📂</span>
+        <span class="ctrl-label">Expand All</span>
+      </button>
+      <button (click)="toggleAll(false)" title="Collapse All (Reset)">
+        <span class="ctrl-icon">📁</span>
+        <span class="ctrl-label">Collapse All</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Zoom Controls (Right) -->
+  <div class="mindmap-controls zoom-controls">
+    <div class="control-group">
+      <button (click)="zoomOut()" [disabled]="zoomLevel <= 0.3" title="Zoom Out">−</button>
+      <button (click)="resetZoom()" title="Reset Zoom" class="zoom-val">{{ zoomPercentage }}</button>
+      <button (click)="zoomIn()" [disabled]="zoomLevel >= 1.0" title="Zoom In">+</button>
+    </div>
   </div>
 
 </div>
