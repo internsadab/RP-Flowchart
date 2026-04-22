@@ -1,0 +1,63 @@
+<div class="cms-wrapper" (mousedown)="onMouseDown($event)" (mousemove)="onMouseMove($event)" (mouseup)="onMouseUp()"
+  (mouseleave)="onMouseUp()" [class.grabbing]="isDragging">
+
+  <div class="canvas-layer"
+    [style.transform]="'translate(' + translateX + 'px, ' + translateY + 'px) scale(' + zoomLevel + ')'"
+    [class.no-transition]="isDragging">
+
+    <!-- SVG Connection Overlay -->
+    <svg class="connections-overlay">
+      <defs>
+        <!-- Arrowhead marker -->
+        <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+          orientation="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6" />
+        </marker>
+
+        <!-- Glow Filter -->
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
+
+      <path *ngFor="let conn of connections" [attr.d]="conn.path" class="connection-path" marker-end="url(#arrowhead)"
+        style="filter: url(#glow)"></path>
+    </svg>
+
+    <div class="cms-header-titles">
+      <div class="cms-badge">⚡ CMS PORTAL</div>
+      <h2>CMS Portal Architecture</h2>
+      <p>Click any node to explore the portal flow step-by-step.</p>
+    </div>
+
+    <div class="flowchart-container">
+      <app-tree-node *ngFor="let node of flowData" [node]="node" [isRoot]="true" [siblings]="flowData">
+      </app-tree-node>
+    </div>
+  </div>
+
+  <!-- Global Toggle Controls (Left) -->
+  <div class="mindmap-controls expansion-controls">
+    <div class="control-group">
+      <button (click)="toggleAll(true)" title="Expand All (Overview)">
+        <span class="ctrl-icon">📂</span>
+        <span class="ctrl-label">Expand All</span>
+      </button>
+      <button (click)="toggleAll(false)" title="Collapse All (Reset)">
+        <span class="ctrl-icon">📁</span>
+        <span class="ctrl-label">Collapse All</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Zoom Controls (Right) -->
+  <div class="mindmap-controls zoom-controls">
+    <div class="control-group">
+      <button (click)="zoomOut()" [disabled]="zoomLevel <= 0.3" title="Zoom Out">−</button>
+      <button (click)="resetZoom()" title="Reset Zoom" class="zoom-val">{{ zoomPercentage }}</button>
+      <button (click)="zoomIn()" [disabled]="zoomLevel >= 1.0" title="Zoom In">+</button>
+    </div>
+  </div>
+
+</div>

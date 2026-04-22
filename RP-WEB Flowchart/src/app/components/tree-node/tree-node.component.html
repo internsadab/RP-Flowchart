@@ -1,22 +1,25 @@
-<div class="flow-tree-node" [class.is-root]="isRoot">
-  
+<div class="flow-tree-node" [id]="node.id" [class.is-root]="isRoot" [class.link-node]="node.linkTo"
+  [attr.data-node-id]="node.id" [attr.data-link-to]="node.linkTo">
+
   <!-- Node visual -->
-  <div class="node-box" 
-       [class.has-children]="hasChildren" 
-       [class.is-expanded]="node.expanded"
-       (click)="toggleNode($event)">
-    
+  <div class="node-box" [class.has-children]="hasChildren" [class.is-expanded]="node.expanded"
+    (click)="toggleNode($event)">
+
+    <!-- Connector dots -->
+    <div class="connector-dot top" *ngIf="!isRoot"></div>
+    <div class="connector-dot bottom" *ngIf="hasChildren && node.expanded"></div>
+
     <div class="node-header">
       <span class="node-icon" *ngIf="node.icon">{{ node.icon }}</span>
       <span class="node-name">{{ node.name }}</span>
     </div>
-    
+
     <div class="description-wrapper" *ngIf="node.description">
       <div class="node-description">
         {{ node.description }}
       </div>
     </div>
-    
+
     <!-- Indicator for children -->
     <div class="expand-indicator" *ngIf="hasChildren">
       {{ node.expanded ? '−' : '+' }}
@@ -25,11 +28,7 @@
 
   <!-- Children rendered below -->
   <div class="children-container" *ngIf="hasChildren && node.expanded">
-    <app-tree-node 
-      *ngFor="let child of node.children" 
-      [node]="child" 
-      [isRoot]="false"
-      [siblings]="node.children">
+    <app-tree-node *ngFor="let child of node.children" [node]="child" [isRoot]="false" [siblings]="node.children">
     </app-tree-node>
   </div>
 
